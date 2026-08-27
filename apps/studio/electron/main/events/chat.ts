@@ -6,26 +6,30 @@ import type { CoreMessage } from 'ai';
 import { ipcMain } from 'electron';
 import Chat from '../chat';
 import trainloop from '../chat/trainloop';
+import Codex, { getCodexStatus } from '../codex';
 import { PersistentStorage } from '../storage';
 
 export function listenForChatMessages() {
     ipcMain.handle(
         MainChannels.SEND_CHAT_MESSAGES_STREAM,
         (e: Electron.IpcMainInvokeEvent, args) => {
-            const { messages, requestType } = args as {
+            const { messages, requestType, projectPath } = args as {
                 messages: CoreMessage[];
                 requestType: StreamRequestType;
+                projectPath?: string;
             };
+            if (requestType === StreamRequestType.CHAT) {
+                return Codex.stream(messages, projectPath ?? '');
+            }
             return Chat.stream(messages, requestType);
         },
     );
 
-    ipcMain.handle(
-        MainChannels.SEND_STOP_STREAM_REQUEST,
-        (e: Electron.IpcMainInvokeEvent, args) => {
-            return Chat.abortStream();
-        },
-    );
+    ipcMain.handle(MainChannels.SEND_STOP_STREAM_REQUEST, () => {
+        return Codex.abortStream() || Chat.abortStream();
+    });
+
+    ipcMain.handle(MainChannels.GET_CODEX_STATUS, () => getCodexStatus());
 
     ipcMain.handle(
         MainChannels.GET_CONVERSATIONS_BY_PROJECT,

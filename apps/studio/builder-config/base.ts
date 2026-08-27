@@ -4,7 +4,10 @@ import { Configuration, TargetConfiguration } from 'electron-builder';
  * @see https://www.electron.build/#documentation
  */
 const config: Configuration = {
-    appId: 'dev.onlook.studio',
+    appId: 'dev.onlook.codex',
+    extraMetadata: {
+        name: 'onlook-codex',
+    },
     asar: true,
     directories: {
         output: 'release/${version}',
@@ -75,8 +78,8 @@ const config: Configuration = {
     nsis: {},
     publish: {
         provider: 'github',
-        owner: 'onlook-dev',
-        repo: 'onlook',
+        owner: 'andremflores',
+        repo: 'onlook-desktop',
     },
 };
 

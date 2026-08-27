@@ -126,11 +126,19 @@ export class ChatManager {
         messages: CoreMessage[],
         requestType: StreamRequestType,
     ): Promise<CompletedStreamResponse | null> {
+        const projectPath = this.projectsManager.project?.folderPath;
+        if (requestType === StreamRequestType.CHAT && !projectPath) {
+            return Promise.resolve({
+                type: 'error',
+                message: 'No active project folder is available for Codex.',
+            });
+        }
         const requestId = nanoid();
         return invokeMainChannel(MainChannels.SEND_CHAT_MESSAGES_STREAM, {
             messages,
             requestId,
             requestType,
+            projectPath,
         });
     }
 

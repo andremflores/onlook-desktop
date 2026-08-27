@@ -88,6 +88,17 @@ Onlook officially launched our first version of Onlook on July 08, 2024 and we'v
  1. Visit [onlook.com](https://onlook.com/) to download the app.
  2. Run locally following [this guide](https://github.com/onlook-dev/desktop/wiki/Building-from-source)
 
+### Codex provider in this fork
+
+This fork routes normal project chat through the official local Codex CLI so it can use an existing ChatGPT subscription login without copying credentials into Onlook.
+
+1. Install Codex: `npm install -g @openai/codex`
+2. Sign in: `codex login`
+3. Confirm the CLI reports `Logged in using ChatGPT`: `codex login status`
+4. Open **Settings → Preferences** in Onlook Codex to confirm the connection.
+
+Codex runs inside the selected project folder with its reviewed workspace sandbox. Onlook never reads or stores Codex tokens. Project creation, suggestions, and summaries still use the original Onlook/Anthropic paths in this MVP.
+
 ### Usage
 
 Onlook will run on any React project, bring your own React project or create one using Onlook
