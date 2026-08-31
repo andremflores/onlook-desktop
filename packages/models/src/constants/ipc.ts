@@ -108,6 +108,7 @@ export enum MainChannels {
     GET_SUGGESTIONS_BY_PROJECT = 'get-suggestions-by-project',
     SAVE_SUGGESTIONS = 'save-suggestions',
     GENERATE_CHAT_SUMMARY = 'generate-chat-summary',
+    GET_CODEX_STATUS = 'get-codex-status',
 
     // Run
     RUN_START = 'run-start',

@@ -14,6 +14,7 @@ import { Icons } from '@onlook/ui/icons';
 import { observer } from 'mobx-react-lite';
 import { useTranslation } from 'react-i18next';
 import { IDE } from '/common/ide';
+import { CodexStatusSection } from './CodexStatus';
 
 const PreferencesTab = observer(() => {
     const userManager = useUserManager();
@@ -191,6 +192,7 @@ const PreferencesTab = observer(() => {
                     </DropdownMenuContent>
                 </DropdownMenu>
             </div>
+            <CodexStatusSection />
         </div>
     );
 });

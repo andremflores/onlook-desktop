@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sendAnalytics } from './analytics';
 import { handleAuthCallback, setupAuthAutoRefresh } from './auth';
+import Codex from './codex';
 import { listenForIpcMessages } from './events';
 import runManager from './run';
 import { updater } from './update';
@@ -142,6 +143,7 @@ const setupAppEventListeners = () => {
             await Promise.race([
                 Promise.all([
                     mainWindow?.webContents.send(MainChannels.CLEAN_UP_BEFORE_QUIT),
+                    Codex.abortStream(),
                     runManager?.stopAll(),
                 ]),
                 timeoutPromise,
