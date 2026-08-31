@@ -35,6 +35,8 @@
         "publish_tag": "./scripts/publish_tag.sh",
         "remove_tag": "./scripts/remove_tag.sh",
         "download_bun": "bun run ./scripts/download_bun.ts",
+        "rebuild:node-pty": "bun run ./scripts/rebuild_node_pty.ts",
+        "package:studio:mac-arm64": "bun run rebuild:node-pty && cd apps/studio && electron-builder --config builder-config/mac-arm64.ts --config.npmRebuild=false",
         "prepare": "husky"
     },
     "repository": {
